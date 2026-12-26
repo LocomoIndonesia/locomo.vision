@@ -1,0 +1,44 @@
+# Locomo Vision — L3 Control Center GUI (Standalone BFF + Offline SPA)
+# Exclusively bound to 127.0.0.1:8260; zero host project mounts.
+
+name: locomo-vision
+
+services:
+  vision:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: locomo-vision
+    ports:
+      - "127.0.0.1:${VISION_PORT:-8260}:8260"
+    environment:
+      - VISION_ENV=${VISION_ENV:-production}
+      - VISION_HOST=0.0.0.0
+      - VISION_PORT=8260
+      - VISION_DATA_DIR=/var/lib/locomo-vision
+      - VISION_LIVE_GATEWAY_URL=${VISION_LIVE_GATEWAY_URL:-http://locomo-gateway:8000}
+      - VISION_DEV_GATEWAY_URL=${VISION_DEV_GATEWAY_URL:-http://locomo-dev-gateway:8000}
+      - VISION_KEYLOCKER_UI_URL=${VISION_KEYLOCKER_UI_URL:-http://locomo-keylocker.localhost}
+      - VISION_DEFAULT_TARGET_ENV=${VISION_DEFAULT_TARGET_ENV:-live}
+    volumes:
+      - vision_data:/var/lib/locomo-vision
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - locomo_shared
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8260/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vision_data:
+
+networks:
+  locomo_shared:
+    name: locomo-agent-gateway_default
+    external: true

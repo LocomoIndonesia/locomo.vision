@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/pages/CommandCenter.tsx","./src/pages/FinOpsModels.tsx","./src/pages/KnowledgeGraph.tsx","./src/pages/MemoryConsole.tsx","./src/pages/OrchestrationBoard.tsx","./src/pages/ProjectsWorkspace.tsx","./src/pages/RegistryAudit.tsx","./src/pages/SchedulerOps.tsx","./src/pages/SettingsIntegrations.tsx"],"version":"5.9.3"}
