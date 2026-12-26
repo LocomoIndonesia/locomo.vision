@@ -1,6 +1,16 @@
-# locomo.vision (`v1.0.0`)
+# `locomo.vision` (`v1.0.0`)
 
-**L3 Application & GUI Control Center** untuk ekosistem **Locomo Agent OS (`v12.5.0`)** — antarmuka pusat kendali *real-time* yang berdiri sebagai aplikasi mandiri (`id.locomo.vision`) di atas kernel `locomo.agent` (`LIVE :8000` / `DEV :8100`).
+**L3 Application & GUI Control Center for [Locomo Agent OS](https://github.com/LocomoIndonesia/locomo-agent-os) (`v12.5.0`)**  
+*(Dedicated Control Plane GUI — paired with [locomo.keylocker](https://github.com/LocomoIndonesia/locomo.keylocker))*
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-teal.svg)](./LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.0.0_Control_Center-indigo.svg)](./CHANGELOG.md)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/Frontend-React_19-61DAFB.svg)](https://react.dev/)
+[![BFF Tests](https://img.shields.io/badge/BFF_Tests-3%2F3_PASS-brightgreen.svg)](#2-pengujian-backend-bff)
+
+Antarmuka pusat kendali *real-time* yang berdiri sebagai aplikasi mandiri (`id.locomo.vision`) di atas kernel `locomo.agent` (`LIVE :8000` / `DEV :8100`).
 
 `locomo.vision` dirancang dengan prinsip **Strict Kernel/UI Separation**, **Zero External CDN (100% Offline Bundle)**, dan **Zero Plaintext Secret Exposure (`AD-017`)**.
 
